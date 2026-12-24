@@ -400,12 +400,14 @@ impl MediaFoundationDecoder {
             stream_info.dwFlags & (MFT_OUTPUT_STREAM_PROVIDES_SAMPLES.0 as u32) != 0;
 
         let hardware = d3d.is_some() && setup.d3d_enabled;
-        let mut stats = DecodeStats::default();
-        stats.backend = Some(if hardware {
-            DecoderBackend::MediaFoundation
-        } else {
-            DecoderBackend::Software
-        });
+        let stats = DecodeStats {
+            backend: Some(if hardware {
+                DecoderBackend::MediaFoundation
+            } else {
+                DecoderBackend::Software
+            }),
+            ..DecodeStats::default()
+        };
 
         Ok(Self {
             ctx: Some(MfContext {

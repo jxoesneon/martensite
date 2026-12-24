@@ -475,8 +475,8 @@ impl Widget for LineChart {
                 f64::from(self.map_point(0, n, s.points[0], lo, hi).x),
                 f64::from(self.map_point(0, n, s.points[0], lo, hi).y),
             )));
-            for i in 1..n {
-                let p = self.map_point(i, n, s.points[i], lo, hi);
+            for (i, &y) in s.points.iter().enumerate().take(n).skip(1) {
+                let p = self.map_point(i, n, y, lo, hi);
                 els.push(kurbo::PathEl::LineTo(kurbo::Point::new(
                     f64::from(p.x),
                     f64::from(p.y),
@@ -487,8 +487,8 @@ impl Widget for LineChart {
             // Point markers on the hovered series.
             if self.hovered == Some(si) {
                 let r = POINT_R_PT * self.scale;
-                for i in 0..n {
-                    let p = self.map_point(i, n, s.points[i], lo, hi);
+                for (i, &y) in s.points.iter().enumerate().take(n) {
+                    let p = self.map_point(i, n, y, lo, hi);
                     cx.list.push_fill_shape(
                         kurbo::Rect::new(
                             f64::from(p.x - r),
