@@ -203,8 +203,8 @@ impl FrameHistogram {
             return FrameTiming::default();
         }
         let mut sum = FrameTiming::default();
-        for i in 0..self.count {
-            sum = sum.add(&self.frames[i]);
+        for frame in self.frames.iter().take(self.count) {
+            sum = sum.add(frame);
         }
         sum.div(self.count as u64)
     }

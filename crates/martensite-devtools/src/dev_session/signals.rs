@@ -297,10 +297,7 @@ impl DevSession {
             }
             // `only_dirty` applies to runtime state; adapter-only
             // entries report `dirty: false` and are excluded.
-            if only_dirty && entry.get("dirty").and_then(Value::as_bool) != Some(true) {
-                return false;
-            }
-            true
+            !(only_dirty && entry.get("dirty").and_then(Value::as_bool) != Some(true))
         });
 
         let total = entries.len();
