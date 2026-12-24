@@ -167,6 +167,10 @@ impl Default for Locale {
 thread_local! {
     /// The ambient direction and locale for the current pass — see
     /// [`install_ambient_intl`].
+    // `Locale` is not `Copy`, so the cell cannot be a plain `const`
+    // thread-local on clippy's simple heuristic; the initializer is
+    // already const-evaluated via the `const {}` block below.
+    #[allow(clippy::missing_const_for_thread_local)]
     static AMBIENT_INTL: std::cell::RefCell<Option<(LayoutDirection, Locale)>> =
         const { std::cell::RefCell::new(None) };
 }

@@ -423,6 +423,10 @@ pub fn builtin() -> &'static IconPack {
 thread_local! {
     /// The ambient icon-resolution chain for the current pass — see
     /// [`install_ambient_icons`].
+    // `IconSet` is not `Copy`; the initializer is already const-evaluated
+    // via the `const {}` block, so the plain-`const` lint is a false
+    // positive here.
+    #[allow(clippy::missing_const_for_thread_local)]
     static AMBIENT_ICONS: std::cell::RefCell<Option<IconSet>> =
         const { std::cell::RefCell::new(None) };
 }

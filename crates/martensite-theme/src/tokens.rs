@@ -1135,8 +1135,7 @@ impl ThemeDiff {
     pub fn interpolate_into(&self, t: f32, output: &mut Vec<(TokenKey, Oklab)>) -> usize {
         output.clear();
         let count = self.deltas.len().min(output.capacity());
-        for i in 0..count {
-            let d = &self.deltas[i];
+        for d in self.deltas.iter().take(count) {
             output.push((d.key, d.from.lerp(d.to, t)));
         }
         count

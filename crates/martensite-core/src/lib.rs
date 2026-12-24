@@ -18,6 +18,7 @@
 //! ```
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
+#![cfg_attr(not(doc), allow(rustdoc::broken_intra_doc_links))]
 
 /// Generational slot-map arena for widget storage.
 pub mod arena;
