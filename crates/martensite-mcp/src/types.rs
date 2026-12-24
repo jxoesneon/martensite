@@ -100,7 +100,10 @@ pub struct Pagination {
     #[schemars(schema_with = "crate::types::schema_strip::usize_s")]
     pub total: usize,
     /// Offset to request for the next page, or `null` when exhausted.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    // NOTE: no `skip_serializing_if` here — the generated output schema
+    // lists `next_offset` as a required property, so omitting it when
+    // `None` makes strict MCP clients reject the payload outright.
+    #[serde(default)]
     #[schemars(schema_with = "crate::types::schema_strip::opt_usize")]
     pub next_offset: Option<usize>,
 }
@@ -752,6 +755,20 @@ mod tests {
         let last = Pagination::new(200, 50, 150);
         assert!(last.is_last_page());
         assert_eq!(last.next_offset, None);
+    }
+
+    #[test]
+    fn pagination_serializes_null_next_offset_when_exhausted() {
+        // Strict MCP clients validate structured content against the
+        // generated output schema, which lists `next_offset` as a
+        // required property: the serialized form must carry an explicit
+        // `null`, never omit the key.
+        let last = Pagination::new(200, 50, 150);
+        let json = serde_json::to_value(&last).expect("serialize pagination");
+        assert_eq!(json.get("next_offset"), Some(&serde_json::Value::Null));
+        let first = Pagination::new(200, 50, 0);
+        let json = serde_json::to_value(&first).expect("serialize pagination");
+        assert_eq!(json.get("next_offset"), Some(&serde_json::json!(50)));
     }
 
     #[test]
