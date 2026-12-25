@@ -18,7 +18,7 @@
 //! ## Lifetime rule for exported handles
 //!
 //! Each exported shared texture is kept alive inside the decoder
-//! ([`MfContext::shared`]) so the NT handle stays valid for the decoder's
+//! (`MfContext::shared`) so the NT handle stays valid for the decoder's
 //! entire lifetime. Callers must not use a `DxgiSharedHandle` after the
 //! decoder is dropped.
 //!
@@ -29,7 +29,7 @@
 //! - `IMFTransform::ProcessInput`/`ProcessOutput`/`ProcessMessage`:
 //!   <https://learn.microsoft.com/en-us/windows/win32/api/mftransform/nf-mftransform-imftransform-processoutput>
 //! - `IMFDXGIDeviceManager::ResetDevice` (called through the raw vtable; see
-//!   the note in [`create_d3d11`]):
+//!   the note in `create_d3d11`):
 //!   <https://learn.microsoft.com/en-us/windows/win32/api/mfobjects/nf-mfobjects-imfdxgidevicemanager-resetdevice>
 //! - `IDXGIResource1::CreateSharedHandle`:
 //!   <https://learn.microsoft.com/en-us/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiresource1-createsharedhandle>

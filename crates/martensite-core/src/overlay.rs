@@ -30,7 +30,7 @@
 //! popup's owning widget, so e.g. combobox typeahead works while its
 //! listbox is open.
 //!
-//! The layer is owned by [`WidgetArena`]
+//! The layer is owned by [`WidgetArena`](crate::WidgetArena)
 //! ([`overlay`](crate::WidgetArena::overlay) /
 //! [`overlay_mut`](crate::WidgetArena::overlay_mut)) in production —
 //! `martensite-window`'s `EventRouter` offers it events before arena

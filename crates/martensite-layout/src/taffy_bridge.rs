@@ -3,7 +3,7 @@
 //!
 //! The bridge lets Taffy's layout algorithms traverse the widget tree
 //! stored in the generational arena without copying nodes into a separate
-//! Taffy tree. Each [`WidgetId`](martensite_core::WidgetId) is mapped to a
+//! Taffy tree. Each [`WidgetId`] is mapped to a
 //! [`taffy::NodeId`] via a lossless `u64` conversion, and child iteration
 //! delegates to the arena's sibling-linked tree structure.
 

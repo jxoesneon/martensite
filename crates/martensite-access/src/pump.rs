@@ -8,7 +8,7 @@
 //!
 //! [`AsyncEventPump`] decouples *enqueueing* (on the IPC thread) from
 //! *processing* (on the main thread, once per frame). `do_action` pushes
-//! decoded [`A11yAction`](crate::actions::A11yAction)s into a lock-free-ish `Mutex<VecDeque>` queue
+//! decoded [`A11yAction`]s into a lock-free-ish `Mutex<VecDeque>` queue
 //! and returns immediately. The application's event loop calls
 //! [`AsyncEventPump::flush`] (or [`AsyncEventPump::drain`]) once per frame
 //! to batch-process all pending actions in a single, predictable pass.

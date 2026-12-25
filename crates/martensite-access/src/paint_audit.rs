@@ -1,4 +1,4 @@
-//! On-screen compliance audit for [`PaintList`](martensite_core::PaintList)
+//! On-screen compliance audit for [`PaintList`]
 //! command streams.
 //!
 //! Widgets declare intent; the paint list is what is actually drawn. This
@@ -8,7 +8,7 @@
 //! - **Undersized text** — `DrawText` and
 //!   `DrawGlyphRun` commands whose font size, converted to
 //!   logical points through the display scale factor, falls below
-//!   [`PaintAuditConfig::min_text_size_pt`](crate::paint_audit::PaintAuditConfig::min_text_size_pt).
+//!   [`PaintAuditConfig::min_text_size_pt`].
 //! - **Insufficient text contrast** — text whose color fails the Criterion
 //!   1.4.3 ratio against the backdrop actually painted beneath it. The
 //!   backdrop is resolved by walking the command stream backwards from the
@@ -83,7 +83,7 @@
 //! the paint level, so the large-text classification uses the 18pt
 //! regular-weight threshold only.
 //!
-//! Findings are reported by [`LintReporter`](crate::paint_audit::LintReporter) through `tracing` on the
+//! Findings are reported by [`LintReporter`] through `tracing` on the
 //! `martensite::paint_audit` target; when no global tracing dispatcher
 //! is installed, each fresh finding is written to stderr as
 //! `martensite paint lint [warning|info]: <detail>` so findings are

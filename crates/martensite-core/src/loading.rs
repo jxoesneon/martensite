@@ -1,10 +1,10 @@
 //! Shared skeleton/shimmer painter for loading placeholders.
 //!
 //! This module is the single paint path behind the native loading
-//! state ([`Widget::is_loading`] /
-//! [`Widget::paint_loading`]) and
+//! state ([`Widget::is_loading`](crate::widget::Widget::is_loading) /
+//! [`Widget::paint_loading`](crate::widget::Widget::paint_loading)) and
 //! the facade `Skeleton` widget. All loading placeholders in the
-//! framework render through [`paint_skeleton`](crate::loading::paint_skeleton)
+//! framework render through [`paint_skeleton`]
 //! so shimmer timing,
 //! band geometry, and colours can never drift between widgets.
 //!
@@ -145,7 +145,7 @@ pub fn paint_placeholder(cx: &mut PaintContext, rect: Rect, circle: bool, phase:
 /// Paints a complete placeholder of `shape` filling `bounds`.
 ///
 /// This is the default body of
-/// [`Widget::paint_loading`](crate::widget::Widget::paint_loading) and
+/// [`Widget::paint_loading`](crate::widget::Widget::paint_loading)(crate::widget::Widget::paint_loading) and
 /// the shared path behind the facade `Skeleton` widget.
 ///
 /// # Examples
