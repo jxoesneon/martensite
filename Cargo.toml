@@ -227,8 +227,10 @@ unicode-bidi = "0.3"
 objc2 = "0.6"
 # D-Bus IPC for the Wayland shell backend (StatusNotifierItem system tray
 # registration). Used by `martensite-shell` under the `wayland-backend` feature,
-# cfg-gated to Linux. `zbus` 5.x was published well over 7 days ago.
-zbus = { version = "5", default-features = false }
+# cfg-gated to Linux. `zbus` 6.x was published well over 7 days ago; the
+# 5.x line is frozen (its `zvariant`/`zbus_names` crates are unmaintained —
+# merged into zbus 6 as wire modules, RUSTSEC-2026-0370/0371/0372).
+zbus = { version = "6", default-features = false }
 
 # Web (wasm32-unknown-unknown) bindings — only consumed through
 # `cfg(target_arch = "wasm32")` target dependencies in member crates, so

@@ -518,7 +518,7 @@ pub fn keypair_from_seed(seed: &[u8; 32]) -> (SigningKey, VerifyingKey) {
 /// assert_eq!(signing.verifying_key(), verifying);
 /// ```
 pub fn generate_keypair() -> (SigningKey, VerifyingKey) {
-    let mut csprng = rand_core::OsRng;
+    let mut csprng = rand_core::UnwrapErr(rand::rngs::SysRng);
     let signing = SigningKey::generate(&mut csprng);
     let verifying = signing.verifying_key();
     (signing, verifying)

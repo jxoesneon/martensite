@@ -36,12 +36,11 @@ windows = { workspace = true, optional = true }
 [target.'cfg(target_os = "linux")'.dependencies]
 # D-Bus IPC for StatusNotifierItem system tray registration. Only pulled
 # in when the `wayland-backend` feature is enabled and the target is Linux.
-# `blocking-api` enables the synchronous `zbus::blocking` wrapper used by
-# `StatusNotifierItem::register`; `async-io` provides the underlying async
-# executor that the blocking connection drives (zbus ships with
-# `default-features = false` in the workspace manifest, so both must be
-# turned on explicitly here).
-zbus = { workspace = true, optional = true, features = ["blocking-api", "async-io"] }
+# `default-rt` selects zbus 6's built-in (async-io) runtime, which
+# `zbus::block_on` drives from `StatusNotifierItem::register`; zbus 6
+# removed the 5.x `blocking-api` wrapper and the optional `async-io`
+# feature (async-io is now a required dependency).
+zbus = { workspace = true, optional = true, features = ["default-rt", "service"] }
 
 [dependencies]
 # Theme token resolution for backdrop/CSD material selection.

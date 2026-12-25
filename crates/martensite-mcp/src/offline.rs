@@ -203,7 +203,11 @@ mod tests {
             runtime_dir: std::env::temp_dir().join("mcp-test-rt"),
         };
         std::fs::create_dir_all(&ctx.workspace_root).expect("mkdir");
-        let err = ctx.confine_to_workspace(Path::new("/etc/passwd"));
+        // An existing directory outside the workspace (portable escape
+        // target; `/etc/passwd` does not exist as a path on Windows).
+        let outside = std::env::temp_dir().join("mcp-test-outside");
+        std::fs::create_dir_all(&outside).expect("mkdir outside");
+        let err = ctx.confine_to_workspace(&outside);
         assert!(matches!(
             err,
             Err(McpError::WorkspaceConfinementViolation(_))

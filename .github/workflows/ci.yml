@@ -217,12 +217,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libvulkan1 mesa-vulkan-drivers libegl1 \
-            libcairo2 libpango-1.0-0 libglib2.0-0 \
-            libva2 libavcodec60 libavutil58 libswscale7 libavfilter9 \
-            libavdevice60 libavformat60 || sudo apt-get install -y \
-            libvulkan1 mesa-vulkan-drivers libegl1 libcairo2 \
-            libpango-1.0-0 libglib2.0-0 libva2 libavcodec61 libavutil59 \
-            libswscale8 libavfilter10 libavdevice61 libavformat61
+            libcairo2-dev libpango1.0-dev libglib2.0-dev pkg-config \
+            libva-dev libavcodec-dev libavutil-dev libswscale-dev \
+            libavfilter-dev libavdevice-dev libavformat-dev
       - name: Download test archive
         # Fails loudly when this leg's build job did not produce the
         # archive — that failure is the honest signal for a broken leg.
@@ -355,12 +352,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libvulkan1 mesa-vulkan-drivers libegl1 \
-            libcairo2 libpango-1.0-0 libglib2.0-0 \
-            libva2 libavcodec60 libavutil58 libswscale7 libavfilter9 \
-            libavdevice60 libavformat60 || sudo apt-get install -y \
-            libvulkan1 mesa-vulkan-drivers libegl1 libcairo2 \
-            libpango-1.0-0 libglib2.0-0 libva2 libavcodec61 libavutil59 \
-            libswscale8 libavfilter10 libavdevice61 libavformat61
+            libcairo2-dev libpango1.0-dev libglib2.0-dev pkg-config \
+            libva-dev libavcodec-dev libavutil-dev libswscale-dev \
+            libavfilter-dev libavdevice-dev libavformat-dev
       - name: Download test archive
         uses: actions/download-artifact@v8
         with:

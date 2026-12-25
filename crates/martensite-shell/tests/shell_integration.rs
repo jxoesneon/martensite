@@ -138,19 +138,21 @@ fn ensure_sni_watcher() -> Result<(), String> {
 }
 
 fn serve_stub_watcher() -> Result<(), String> {
-    let conn = zbus::blocking::Connection::session()
-        .map_err(|e| format!("skipping: no D-Bus session bus ({e})"))?;
     // Export the object before owning the name so nothing can call into
     // an empty object tree.
-    conn.object_server()
-        .at("/StatusNotifierWatcher", StubWatcher)
-        .map_err(|e| format!("failed to serve stub watcher: {e}"))?;
-    match conn.request_name("org.kde.StatusNotifierWatcher") {
+    let conn = zbus::block_on(async {
+        zbus::connection::Builder::session()
+            .serve_at("/StatusNotifierWatcher", StubWatcher)
+            .build()
+            .await
+            .map_err(|e| format!("skipping: no D-Bus session bus ({e})"))
+    })?;
+    match zbus::block_on(conn.request_name("org.kde.StatusNotifierWatcher")) {
         // We own the watcher name. `conn` is deliberately leaked: the
         // stub must outlive every test in this process. zbus's internal
         // executor thread dispatches incoming method calls on its own —
         // no manual pump is needed.
-        Ok(()) => {
+        Ok(_reply) => {
             std::mem::forget(conn);
             Ok(())
         }

@@ -11,4 +11,16 @@
 # text-reference gtk-rs stack to 0.22. See docs/VENDORED_FORKS.md.
 
 [advisories]
-ignore = []
+ignore = [
+    # Mitigation plan (2026-12, zbus 6 migration): RUSTSEC-2026-0370/0371/
+    # 0372 flag zvariant, zbus_names, and zvariant_derive as unmaintained
+    # (merged into zbus 6). martensite-shell already runs zbus 6; the
+    # remaining copies are transitive via accesskit_unix 0.24 -> atspi 0.29
+    # -> zbus 5 on Linux, which this repo cannot upgrade (upstream
+    # accesskit has not adopted the zbus-6-based atspi 0.30 yet).
+    # Removal path: drop these entries when accesskit_unix moves to
+    # atspi 0.30+ / zbus 6. INFO-severity only; no code vulnerability.
+    "RUSTSEC-2026-0370",
+    "RUSTSEC-2026-0371",
+    "RUSTSEC-2026-0372",
+]

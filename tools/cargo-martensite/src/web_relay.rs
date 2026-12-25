@@ -16,7 +16,7 @@
 //!   parameter, printed to the console when the relay starts.
 //! - The `Origin` header, when present, is checked against a loopback
 //!   allowlist — a cross-origin browser page cannot drive the channel.
-//! - Only [`MethodClass::Read`](martensite_host::dev_channel::MethodClass::Read)
+//! - Only [`Read`-class requests](martensite_host::dev_channel::MethodClass::Read)
 //!   requests are forwarded by default;
 //!   `--allow-mutations` unlocks the full table.
 //! - The token is injected into forwarded `hello` requests as
@@ -54,7 +54,9 @@ use futures_util::{SinkExt, StreamExt};
 #[cfg(unix)]
 use martensite_host::dev_channel::{method_class, MethodClass};
 #[cfg(unix)]
-use rand_core::{OsRng, RngCore};
+use rand::rngs::SysRng;
+#[cfg(unix)]
+use rand_core::{Rng, UnwrapErr};
 #[cfg(unix)]
 use serde_json::Value;
 #[cfg(unix)]
@@ -83,6 +85,7 @@ pub const ERR_UPSTREAM_TIMEOUT: i32 = -32012;
 
 /// How long a forwarded request may wait for the web session before the
 /// relay synthesizes [`ERR_UPSTREAM_TIMEOUT`].
+#[cfg(unix)]
 const UPSTREAM_TIMEOUT: Duration = Duration::from_secs(30);
 
 /// Capacity of the wasm-bound frame queue per attached session. Local
@@ -110,7 +113,7 @@ pub struct WebRelayConfig {
     pub port: u16,
     /// Dev-channel Unix socket path the relay binds for local tools.
     pub socket_path: PathBuf,
-    /// Forward [`Mutate`](martensite_host::dev_channel::MethodClass::Mutate)
+    /// Forward [`Mutate`-class](martensite_host::dev_channel::MethodClass::Mutate)
     /// requests as well as `Read` ones. Off by default — the relay is
     /// read-only.
     pub allow_mutations: bool,
@@ -235,7 +238,8 @@ impl From<io::Error> for RelayError {
 #[cfg(unix)]
 fn generate_token() -> String {
     let mut bytes = [0u8; 32];
-    OsRng.fill_bytes(&mut bytes);
+    let mut rng = UnwrapErr(SysRng);
+    rng.fill_bytes(&mut bytes);
     hex::encode(bytes)
 }
 

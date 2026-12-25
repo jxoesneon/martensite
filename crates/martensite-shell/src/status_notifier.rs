@@ -202,7 +202,7 @@ pub struct StatusNotifierItem {
     registered: bool,
     /// The live D-Bus session bus connection, held while registered.
     /// Dropping this unregisters the item from the bus.
-    connection: Option<zbus::blocking::Connection>,
+    connection: Option<zbus::Connection>,
     /// Callback invoked when the tray icon is activated (clicked).
     activate: Option<ActivateCallback>,
     /// Callback invoked on secondary activation (middle-click).
@@ -371,14 +371,12 @@ impl StatusNotifierItem {
     /// let _ = item.register();
     /// ```
     pub fn register(&mut self) -> Result<(), String> {
-        // Connect to the D-Bus session bus.
-        let connection = zbus::blocking::Connection::session().map_err(|e| {
-            self.registered = false;
-            format!("failed to connect to D-Bus session bus: {e}")
-        })?;
-
         // Export the org.kde.StatusNotifierItem interface at the
-        // canonical object path.
+        // canonical object path and request the well-known name so trays
+        // can discover us. The spec format is
+        // `org.freedesktop.StatusNotifierItem-<pid>-<id>`. zbus 6 has no
+        // blocking API; `zbus::block_on` drives the async builder on this
+        // thread, and the connection's I/O then runs on zbus's runtime.
         let iface = StatusNotifierItemIface {
             id: self.id.clone(),
             title: self.title.clone(),
@@ -387,29 +385,41 @@ impl StatusNotifierItem {
             context_menu: self.context_menu.clone(),
             scroll: self.scroll.clone(),
         };
-        connection
-            .object_server()
-            .at(SNI_OBJECT_PATH, iface)
-            .map_err(|e| format!("failed to export StatusNotifierItem object: {e}"))?;
-
-        // Request the well-known name so trays can discover us.
-        // The spec format is `org.freedesktop.StatusNotifierItem-<pid>-<id>`.
         let pid = std::process::id();
         let well_known = format!("org.freedesktop.StatusNotifierItem-{}-{}", pid, self.id);
-        connection
-            .request_name(well_known.as_str())
-            .map_err(|e| format!("failed to request well-known name {well_known}: {e}"))?;
+        let connection = zbus::block_on(async move {
+            let connection = zbus::connection::Builder::session()
+                .name(well_known.as_str())
+                .serve_at(SNI_OBJECT_PATH, iface)
+                .build()
+                .await
+                .map_err(|e| {
+                    format!(
+                        "failed to connect to D-Bus session bus \
+                         (requesting {well_known}): {e}"
+                    )
+                })?;
 
-        // Tell the StatusNotifierWatcher to register this item.
-        connection
-            .call_method(
-                Some(SNI_WATCHER_SERVICE),
-                SNI_WATCHER_PATH,
-                Some(SNI_WATCHER_INTERFACE),
-                "RegisterStatusNotifierItem",
-                &well_known,
-            )
-            .map_err(|e| format!("failed to register with StatusNotifierWatcher: {e}"))?;
+            // Tell the StatusNotifierWatcher to register this item.
+            connection
+                .call_method(
+                    Some(SNI_WATCHER_SERVICE),
+                    SNI_WATCHER_PATH,
+                    Some(SNI_WATCHER_INTERFACE),
+                    "RegisterStatusNotifierItem",
+                    &well_known,
+                )
+                .await
+                .map_err(|e| format!("failed to register with StatusNotifierWatcher: {e}"))?;
+            Ok::<zbus::Connection, String>(connection)
+        });
+        let connection = match connection {
+            Ok(connection) => connection,
+            Err(e) => {
+                self.registered = false;
+                return Err(e);
+            }
+        };
 
         self.connection = Some(connection);
         self.registered = true;
@@ -448,8 +458,9 @@ impl Default for StatusNotifierItem {
 
 impl core::fmt::Debug for StatusNotifierItem {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        // `zbus::blocking::Connection` is not `Clone`, so we implement
-        // `Debug` manually and only report whether a connection is held.
+        // The held `zbus::Connection` has no useful `Debug` output here,
+        // so we implement `Debug` manually and only report whether a
+        // connection is held.
         f.debug_struct("StatusNotifierItem")
             .field("id", &self.id)
             .field("title", &self.title)

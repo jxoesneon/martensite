@@ -26,8 +26,9 @@ tokio-tungstenite = { version = "0.30", default-features = false, features = ["h
 futures-util = { version = "0.3", default-features = false, features = ["std", "sink"], optional = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
-ed25519-dalek = { version = "2", default-features = false, features = ["fast", "std", "rand_core"] }
-rand_core = { version = "0.6", features = ["getrandom"] }
+ed25519-dalek = { version = "3", default-features = false, features = ["fast", "rand_core"] }
+rand_core = "0.10"
+rand = { version = "0.10", features = ["sys_rng"] }
 sha2 = "0.10"
 hex = "0.4"
 semver = "1.0"

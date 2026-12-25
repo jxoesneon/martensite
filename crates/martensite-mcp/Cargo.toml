@@ -13,11 +13,11 @@ description = "First-party Model Context Protocol (MCP) server for AI-assisted M
 readme = "README.md"
 
 [target.'cfg(not(all(target_arch = "wasm32", target_os = "unknown")))'.dependencies]
-rmcp = { version = "3.3", features = ["server", "transport-io"] }
+rmcp = { version = "3.3", default-features = false, features = ["server", "transport-io"] }
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-schemars = "1"
+schemars = { version = "1", default-features = false, features = ["derive"] }
 async-trait = "0.1"
 tracing = { workspace = true }
 thiserror = "2"
@@ -28,7 +28,7 @@ martensite-reactive = { workspace = true }
 martensite-access = { workspace = true }
 
 [target.'cfg(not(all(target_arch = "wasm32", target_os = "unknown")))'.dev-dependencies]
-rmcp = { version = "3.3", features = ["client", "transport-io"] }
+rmcp = { version = "3.3", default-features = false, features = ["client", "transport-io"] }
 martensite-host = { workspace = true, features = ["dev-channel"] }
 
 [lints]
