@@ -9,7 +9,7 @@
 //! ([`TextInput::secure`]) with an optional reveal toggle
 //! ([`TextInput::revealable`]), `prefix`/`suffix` adornments, a
 //! `clearable` close target,
-//! [`ValidationState`](crate::widgets::text_input::ValidationState)
+//! [`ValidationState`]
 //! border/message visuals,
 //! word-jump editing keys, and a bounded undo/redo stack.
 //!

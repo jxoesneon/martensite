@@ -1,11 +1,11 @@
 //! Canonical windowed application runner.
 //!
 //! Composes the full native pipeline — winit [`ApplicationHandler`] →
-//! [`GpuContext`](martensite_wgpu::GpuContext) +
-//! [`SurfaceWrapper`](martensite_wgpu::SurfaceWrapper) +
-//! [`RenderOrchestrator`](martensite_wgpu::RenderOrchestrator) →
-//! [`WidgetArena`](martensite_core::WidgetArena) +
-//! [`EventRouter`](martensite_window::event::EventRouter) — so
+//! [`GpuContext`] +
+//! [`SurfaceWrapper`] +
+//! [`RenderOrchestrator`] →
+//! [`WidgetArena`] +
+//! [`EventRouter`] — so
 //! applications provide a root widget and window configuration instead
 //! of re-implementing the event loop. This is the pipeline the
 //! `examples/` binaries used to hand-roll (~500 lines each);

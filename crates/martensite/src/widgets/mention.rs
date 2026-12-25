@@ -1,18 +1,18 @@
 //! `Mention` widget: a text field with a trigger-character suggestion
 //! popup — the Ant `Mentions` / Slack `@`-completion equivalent.
 //!
-//! Shares [`AutoComplete`]'s
+//! Shares [`AutoComplete`](crate::widgets::AutoComplete)'s
 //! [APG editable-combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
 //! architecture:
 //!
 //! - The widget embeds a [`TextInput`] internal child and emits
 //!   `Role::ComboBox` with `aria-haspopup="listbox"`, `aria-expanded`,
 //!   `aria-controls`, and `aria-activedescendant` wired to the popup
-//!   (via [`Widget::a11y_fixup`](martensite_core::Widget::a11y_fixup)
+//!   (via [`Widget::a11y_fixup`]
 //!   against overlay node ids). The inner field keeps its own
 //!   `Role::TextInput` node as a virtual child.
 //! - The popup is a `Role::ListBox` of `Role::ListBoxOption` children
-//!   living in the [`OverlayLayer`](martensite_core::overlay::OverlayLayer),
+//!   living in the [`OverlayLayer`],
 //!   placed below the field (flipping above near the bottom edge) —
 //!   the same `Arc<Mutex<_>>`-shared-state seam `AutoComplete` uses,
 //!   so hover/click inside the popup reaches the owner.

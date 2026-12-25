@@ -5,7 +5,7 @@
 //! tree where the bubble should point — its layout bounds are the
 //! anchor rect (or [`Popover::anchor`] overrides it). Calling
 //! [`Popover::open`] reconciles a `PopoverSurface` into the
-//! [`OverlayLayer`](martensite_core::overlay::OverlayLayer) at
+//! [`OverlayLayer`] at
 //! `OverlayAnchor::BoundsEdge { rect, edge }` on the next
 //! [`Popover::sync_overlay`]: placed on [`Popover::preferred_edge`]
 //! when it fits, flipped to the opposite edge when it does not, and

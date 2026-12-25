@@ -9,7 +9,7 @@
 //! or replace all channels with [`VuMeter::levels`]. Each
 //! channel's peak marker holds for [`VuMeter::peak_hold`] then
 //! decays toward the live level on
-//! [`Widget::tick`](martensite_core::widget::Widget::tick).
+//! [`Widget::tick`].
 //!
 //! # Examples
 //!

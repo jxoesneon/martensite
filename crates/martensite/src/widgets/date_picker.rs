@@ -4,7 +4,7 @@
 //! The face looks like a read-only text field with a calendar glyph;
 //! pressing it (or `Enter`/`Space`/`ArrowDown`, or AT `Expand`/`Click`)
 //! reconciles a `CalendarSurface` into the
-//! [`OverlayLayer`](martensite_core::overlay::OverlayLayer) at
+//! [`OverlayLayer`] at
 //! `OverlayAnchor::Bounds` on the next
 //! [`DatePicker::sync_overlay`] — placed below the face when it fits,
 //! flipped above and clamped into the viewport otherwise.

@@ -5,7 +5,7 @@
 //!
 //! Clicking a tile parks its index in
 //! [`VideoGrid::take_selected`]; `set_speaking`/`set_muted` update
-//! tile state host-side. Companion to [`CallControls`].
+//! tile state host-side. Companion to [`CallControls`](crate::widgets::CallControls).
 //!
 //! # Examples
 //!

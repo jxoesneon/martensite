@@ -7,7 +7,7 @@
 //! go through `DrawGlyphRun` + `FontResource`. `Widget::paint` takes
 //! `&self`, so widgets cannot own a `FontManager` and shape lazily the
 //! way `Text` does; `TextPainter` is the interior-mutable escape hatch:
-//! wrap it in a [`SharedTextPainter`](crate::text_paint::SharedTextPainter)
+//! wrap it in a [`SharedTextPainter`]
 //! (`Arc<Mutex<…>>`), hand clones to
 //! every widget that should paint real text, and each `paint` locks it
 //! briefly to shape.

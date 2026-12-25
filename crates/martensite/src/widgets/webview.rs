@@ -1,5 +1,5 @@
 //! `WebView` — an embedded-webview surface. The widget owns a
-//! [`WebViewHost`](martensite_webview::WebViewHost)
+//! [`WebViewHost`]
 //! (`martensite-webview`'s engine contract) and paints
 //! the host's state snapshot: a loading progress bar, document title,
 //! URL, and error banner. When the host reports `has_surface() == false`

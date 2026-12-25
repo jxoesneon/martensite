@@ -5,7 +5,7 @@
 //!
 //! Activation parks in [`CommandLink::take_activated`]; keyboard
 //! `Enter`/`Space` and
-//! [`SemanticAction::Click`](martensite_core::SemanticAction::Click)
+//! [`SemanticAction::Click`]
 //! activate too.
 //!
 //! # Examples

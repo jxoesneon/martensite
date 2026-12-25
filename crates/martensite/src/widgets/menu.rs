@@ -3,9 +3,9 @@
 //! A menu is a vertical list of [`MenuItem`]s — actions, checkable and
 //! radio items, separators, section headings, and nested submenus —
 //! rendered in the
-//! [`OverlayLayer`](martensite_core::overlay::OverlayLayer) as a
-//! `Role::Menu` popup. The framework owners [`MenuBar`]
-//! and [`ContextMenu`] drive
+//! [`OverlayLayer`] as a
+//! `Role::Menu` popup. The framework owners [`MenuBar`](crate::widgets::MenuBar)
+//! and [`ContextMenu`](crate::widgets::ContextMenu) drive
 //! the same [`Menu`] surface: they reconcile overlay entries through a
 //! shared [`MenuState`] (`Arc<Mutex<_>>`, the same seam `Dropdown`
 //! uses), so hover, clicks, and AT activations inside a popup reach

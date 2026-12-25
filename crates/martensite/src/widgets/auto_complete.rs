@@ -7,13 +7,13 @@
 //! - The widget embeds a [`TextInput`] internal child and emits
 //!   `Role::ComboBox` with `aria-haspopup="listbox"`, `aria-expanded`,
 //!   `aria-controls`, and `aria-activedescendant` wired to the popup
-//!   (via [`Widget::a11y_fixup`](martensite_core::Widget::a11y_fixup)
+//!   (via [`Widget::a11y_fixup`]
 //!   against overlay node ids). The inner field keeps its own
 //!   `Role::TextInput` node as a virtual child.
 //! - The popup is a `Role::ListBox` of `Role::ListBoxOption` children
-//!   living in the [`OverlayLayer`](martensite_core::overlay::OverlayLayer),
+//!   living in the [`OverlayLayer`],
 //!   placed below the field (flipping above near the bottom edge) —
-//!   the same architecture [`Dropdown`] uses,
+//!   the same architecture [`Dropdown`](crate::widgets::Dropdown) uses,
 //!   including `Arc<Mutex<_>>`-shared state so hover/click inside the
 //!   popup reaches the owner.
 //! - Typing filters [`suggestions`](AutoComplete::suggestions) by

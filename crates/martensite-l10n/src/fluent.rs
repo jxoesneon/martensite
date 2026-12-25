@@ -1,11 +1,11 @@
 //! Project Fluent bundle integration, message resolution, and locale negotiation.
 //!
-//! [`FluentCatalog`][crate::fluent::FluentCatalog] owns a set of thread-safe
-//! [`FluentBundle`][crate::fluent::FluentBundle]s keyed by
+//! [`FluentCatalog`] owns a set of thread-safe
+//! [`FluentBundle`]s keyed by
 //! [`LanguageIdentifier`] and provides message
 //! resolution with arguments, locale negotiation via `fluent-langneg`, and
 //! tracks the current locale and its
-//! [`ScriptDirection`][crate::direction::ScriptDirection].
+//! [`ScriptDirection`].
 //!
 //! The bundles use the concurrent `IntlLangMemoizer` (backed by
 //! [`std::sync::Mutex`]) so that the catalog is `Send + Sync` and can be shared

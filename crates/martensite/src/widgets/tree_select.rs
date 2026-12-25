@@ -1,17 +1,17 @@
 //! `TreeSelect` widget: a dropdown face whose popup hosts a tree of
 //! options — the Ant `TreeSelect` / WinUI tree-combo equivalent.
 //!
-//! Shares [`Dropdown`]'s select-only-combobox
-//! seam and [`DatePicker`]'s
+//! Shares [`Dropdown`](crate::widgets::Dropdown)'s select-only-combobox
+//! seam and [`DatePicker`](crate::widgets::DatePicker)'s
 //! stateful-popup architecture:
 //!
 //! - The face emits `Role::ComboBox` with `aria-haspopup="tree"`,
 //!   `aria-expanded`, the selected leaf's label as its value, and
 //!   `aria-controls` wired to the popup's tree node (via
-//!   [`Widget::a11y_fixup`](martensite_core::Widget::a11y_fixup)
+//!   [`Widget::a11y_fixup`]
 //!   against overlay node ids).
 //! - The popup lives in the
-//!   [`OverlayLayer`](martensite_core::overlay::OverlayLayer) — placed
+//!   [`OverlayLayer`] — placed
 //!   below the face, flipping above and clamping near the viewport
 //!   edge — and hosts a real
 //!   [`TreeView`] internal child (emitted as

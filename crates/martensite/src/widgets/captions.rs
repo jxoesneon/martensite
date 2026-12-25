@@ -6,7 +6,7 @@
 //!
 //! AccessKit exposes the widget as `Role::Status` (a live
 //! region), so screen readers announce cue changes. Companion to
-//! [`MediaControls`].
+//! [`MediaControls`](crate::widgets::MediaControls).
 //!
 //! # Examples
 //!

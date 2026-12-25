@@ -1,5 +1,5 @@
 //! `Magnifier` — a loupe that renders a zoomed region of a source
-//! [`ImageData`](martensite_core::paint::ImageData) snapshot (the
+//! [`ImageData`] snapshot (the
 //! design-tool / color-pick loupe idiom).
 //!
 //! The host feeds a snapshot through [`Magnifier::source`]; the

@@ -6,7 +6,7 @@
 //! anchor rect (or [`Popconfirm::anchor`] overrides it). Calling
 //! [`Popconfirm::open`] reconciles a small surface — question text, a
 //! Confirm/Cancel button pair, and the shared arrow tail — into the
-//! [`OverlayLayer`](martensite_core::overlay::OverlayLayer) at
+//! [`OverlayLayer`] at
 //! `OverlayAnchor::BoundsEdge { rect, edge }` on the next
 //! [`Popconfirm::sync_overlay`], placed on
 //! [`Popconfirm::preferred_edge`] with flip fallback.

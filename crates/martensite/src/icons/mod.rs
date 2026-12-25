@@ -9,8 +9,8 @@
 //! vocabulary without depending on a downloaded icon pack.
 //!
 //! External packs (generated or fetched lucide, tabler, …) plug in as
-//! an *overlay*: an [`IconSet`](crate::icons::IconSet) searches its registered
-//! [`IconPack`](crate::icons::IconPack)s
+//! an *overlay*: an [`IconSet`] searches its registered
+//! [`IconPack`]s
 //! in order and always falls back to the [`BUILTIN` set](crate::icons::BUILTIN). The stroke-path
 //! engine is the universal renderer — nothing in the framework
 //! requires external icon data, and unknown names resolve to `None`

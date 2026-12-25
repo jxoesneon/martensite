@@ -6,7 +6,7 @@
 //! a side cover selects it, and the index parks in
 //! [`Coverflow::take_selected`]. Items are
 //! [`Thumbnail`] swatches — label +
-//! color — like [`Filmstrip`], but
+//! color — like [`Filmstrip`](crate::widgets::Filmstrip), but
 //! spatial instead of linear.
 //!
 //! # Examples

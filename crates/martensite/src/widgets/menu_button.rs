@@ -2,7 +2,7 @@
 //! (GTK `MenuButton`, WinUI `DropDownButton`, Ant `Dropdown.Button`).
 //!
 //! Pressing the face (or `Enter`/`Space`/`ArrowDown`, or AT
-//! `Expand`/`Click`) opens the root [`Menu`] at a
+//! `Expand`/`Click`) opens the root [`Menu`](crate::widgets::Menu) at a
 //! `Bounds` anchor below the face through the shared `MenuStack`
 //! machinery — submenus, checkables, radios, separators, and
 //! `Escape`/outside-press dismissal all behave exactly as in

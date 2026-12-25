@@ -3,14 +3,14 @@
 //! Implements the [APG tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/):
 //!
 //! - A `Role::Tooltip` popup rendered in the
-//!   [`OverlayLayer`](martensite_core::overlay::OverlayLayer), emitted
+//!   [`OverlayLayer`], emitted
 //!   into the accessibility tree as an overlay virtual node.
 //! - The owning element is wired with `aria-describedby` pointing at
 //!   the tooltip node while the popup is open.
 //! - **Hover**: the popup appears after a configurable delay
 //!   ([`Tooltip::tick`], default 700 ms) once the pointer enters the
 //!   trigger, and hides on hover exit — the framework dispatches
-//!   [`WidgetEvent::PointerEnter`](martensite_core::WidgetEvent::PointerEnter)/[`WidgetEvent::PointerLeave`](martensite_core::WidgetEvent::PointerLeave) at the
+//!   [`WidgetEvent::PointerEnter`]/[`WidgetEvent::PointerLeave`] at the
 //!   hover boundary.
 //! - **Focus**: keyboard focus shows the tooltip immediately;
 //!   `FocusLost` hides it.

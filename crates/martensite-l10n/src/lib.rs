@@ -7,11 +7,11 @@
 //!
 //! # Modules
 //!
-//! - [`direction`]: [`ScriptDirection`][direction::ScriptDirection] resolution
+//! - [`direction`]: [`ScriptDirection`](direction::ScriptDirection) resolution
 //!   from a [`LanguageIdentifier`].
-//! - [`fluent`]: [`FluentCatalog`][fluent::FluentCatalog] bundle management,
+//! - [`fluent`]: [`FluentCatalog`](fluent::FluentCatalog) bundle management,
 //!   message resolution, and locale negotiation.
-//! - [`reactive`]: [`L10n`][reactive::L10n] reactive locale signal integration.
+//! - [`reactive`]: [`L10n`](reactive::L10n) reactive locale signal integration.
 //!
 //! # Examples
 //!
@@ -41,7 +41,7 @@
 
 /// A Unicode BCP47 language identifier (e.g. `en`, `en-US`, `zh-Hans`).
 ///
-/// This is a re-export of [`unic_langid::LanguageIdentifier`], the locale key
+/// This is a re-export of `unic_langid::LanguageIdentifier`, the locale key
 /// used throughout the crate to register and select Fluent bundles.
 ///
 /// # Examples

@@ -1,7 +1,7 @@
 //! Floating action button — a circular overlay button pinned over
 //! content (M3 FAB, Ant `FloatButton`, `BackTop`).
 //!
-//! A leaf meant for [`Stack`] layering: position it via its bounds
+//! A leaf meant for [`Stack`](crate::widgets::Stack) layering: position it via its bounds
 //! (the consumer decides the corner/margin), or use
 //! [`FloatButton::back_top`] for the scroll-to-top idiom — a
 //! circular arrow-up FAB that parks a `take_activated` request the

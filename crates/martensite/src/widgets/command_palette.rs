@@ -2,7 +2,7 @@
 //! `KCommandBar` / cmdk `Command` / VS Code `Ctrl+Shift+P` equivalent.
 //!
 //! Implements the [APG editable-combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)
-//! with the same architecture [`AutoComplete`]
+//! with the same architecture [`AutoComplete`](crate::widgets::AutoComplete)
 //! uses:
 //!
 //! - The widget embeds a [`TextInput`] internal child as its face — a
@@ -10,12 +10,12 @@
 //!   shortcut-hint suffix — and emits `Role::ComboBox` with
 //!   `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls`, and
 //!   `aria-activedescendant` wired to the popup (via
-//!   [`Widget::a11y_fixup`](martensite_core::Widget::a11y_fixup)
+//!   [`Widget::a11y_fixup`]
 //!   against overlay node ids). The inner field keeps its own
 //!   `Role::TextInput` node as a virtual child.
 //! - The result list is a `Role::ListBox` of `Role::ListBoxOption`
 //!   children living in the
-//!   [`OverlayLayer`](martensite_core::overlay::OverlayLayer), placed
+//!   [`OverlayLayer`], placed
 //!   below the field (flipping above near the bottom edge), with
 //!   `Arc<Mutex<_>>`-shared state so hover/click inside the popup
 //!   reaches the owner.

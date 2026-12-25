@@ -2,12 +2,12 @@
 //!
 //! Wraps a content child; a secondary-button press anywhere on the
 //! child (or an AT `ShowContextMenu` action) opens a
-//! [`Menu`] popup in the
-//! [`OverlayLayer`](martensite_core::overlay::OverlayLayer) anchored at
+//! [`Menu`](crate::widgets::Menu) popup in the
+//! [`OverlayLayer`] anchored at
 //! the pointer. Item activation lands in
 //! [`ContextMenu::take_activated`] as a
 //! [`MenuPath`] — the same out-seam as
-//! [`MenuBar`] and the dashboard's
+//! [`MenuBar`](crate::widgets::MenuBar) and the dashboard's
 //! hand-rolled `ContextMenu` this supersedes.
 //!
 //! The child receives all other input normally. Keyboard navigation
