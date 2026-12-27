@@ -484,6 +484,27 @@ fn idle_morphs_when_no_selection() {
     panic!("hero should idle-morph with no selection");
 }
 
+#[test]
+fn idle_pick_advances_when_random_selects_current_hero() {
+    let mut v = laid_out();
+    v.tick(Duration::from_millis(16));
+    let len = v.filtered_len();
+    assert!(len > 1);
+
+    v.rng = 1;
+    let pos = v.rand() as usize % len;
+    v.rng = 1;
+    v.hero_pack_i = v.last_pack;
+    v.hero_icon_idx = v.filtered[pos];
+    v.hero_idle_s = HERO_IDLE_S;
+    v.signals.paused.set(false);
+
+    v.tick(Duration::from_millis(16));
+
+    let expected = v.filtered[(pos + 1) % len];
+    assert_eq!(v.hero_icon_idx, expected);
+}
+
 fn relayout(v: &mut MorphViewer, w: f32, h: f32) {
     let mut hot = HotNode::default();
     let mut cx = LayoutContext {

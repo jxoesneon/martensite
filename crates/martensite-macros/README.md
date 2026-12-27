@@ -33,7 +33,7 @@ Add `martensite-macros` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-martensite-macros = "0.22.0"
+martensite-macros = "0.23.0"
 ```
 
 Declaring a custom widget:

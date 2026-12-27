@@ -40,7 +40,7 @@ Add `martensite` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-martensite = "0.22.0"
+martensite = "0.23.0"
 ```
 
 Create a reactive interface:

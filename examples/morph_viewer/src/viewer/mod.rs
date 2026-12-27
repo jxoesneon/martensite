@@ -1089,6 +1089,14 @@ impl Widget for MorphViewer {
                 if self.hero_idle_s >= HERO_IDLE_S {
                     let len = self.filtered_len().max(1);
                     let pos = self.rand() as usize % len;
+                    let pos = if len > 1
+                        && self.hero_pack_i == self.last_pack
+                        && self.filtered.get(pos).copied() == Some(self.hero_icon_idx)
+                    {
+                        (pos + 1) % len
+                    } else {
+                        pos
+                    };
                     let next = self.filtered.get(pos).copied().unwrap_or(0) as usize;
                     self.morph_hero_to(next);
                     changed = true;

@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added — Runner Accessibility, DnD Ledger & Converged Drops
+## [0.23.0] - 2026-12-26
+
+### Added — Runner Accessibility, DnD Ledger, Converged Drops & Pinch Routing
 
 - **AccessKit adapter in the canonical runner** — `martensite::runner`
   now wires the platform `accesskit_winit` adapter: the window is
@@ -37,6 +39,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the target came from arena hit-testing or registry negotiation.
   `DropBridge::handle` keeps its existing semantics (no delivery).
 
+- **`WidgetEvent::Pinch` & hover-routed touchpad magnification** —
+  `WidgetEvent` gains a `Pinch { position, delta }` variant for
+  two-finger touchpad magnification (`winit::event::WindowEvent::PinchGesture`
+  on macOS, iOS, and Wayland), and `EventRouter::dispatch_pinch_event`
+  routes it at the tracked pointer position using the same overlay-first,
+  hover-targeted delivery path as scroll events.
+
+- **`ContextMenu` trigger gating & headless activation seam** —
+  `ContextMenu::set_enabled` lets hosts disable secondary-click and
+  programmatic (`open`/`open_at`) triggers in place without unwrapping
+  the child widget, and `ContextMenu::activate_for_test` drives a
+  root-row activation through `MenuState` so callers can unit-test
+  activation drains without a full `WidgetArena`.
+
 - **`martensite_window::surface_to_layout_scale`** — Per-axis factor
   mapping raw surface pixels onto the clamped layout extent when the
   surface was clamped to `max_texture_dimension_2d` (identity otherwise).
@@ -46,7 +62,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   at `devicePixelRatio != 1` and under surface clamping. The catalog
   syncs it every frame.
 
-### Fixed — Clamped-Surface Input & Mirror Geometry
+### Changed — Wayland D-Bus Stack & Supply-Chain Refresh
+
+- **Wayland shell `zbus` 6 migration & dependency refresh** — Migrated
+  `martensite-shell`'s `StatusNotifierItem` Wayland tray backend from
+  frozen `zbus` 5 (`RUSTSEC-2026-0370`, `RUSTSEC-2026-0371`,
+  `RUSTSEC-2026-0372`) to `zbus` 6, refreshed workspace dependencies
+  (`wasmtime` 48, `ed25519-dalek` 3, `accesskit` 0.25 / consumer 0.39) to
+  maintain a zero-advisory supply chain under `cargo-audit` and
+  `cargo-deny`, and updated `cargo-vet` exemptions accordingly.
+
+### Fixed — Clamped-Surface Input, DnD Edge Cases, MCP & Rust 1.101 Lints
 
 - **Pointer/drop offset under surface clamping** — When an adapter caps
   `max_texture_dimension_2d` below the canvas/window size, the arena
@@ -64,6 +90,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   test-only hook compiled in by the catalog's `clamp-override-test`
   cargo feature — off by default and not shipped in the deployed
   bundle, so the URL parameter is inert there.
+- **Positionless drag enter & pending drop cleanup** — `DropBridge` no
+  longer hit-tests a stale `(0, 0)` origin on a positionless enter,
+  rejects drops when no pointer position was ever reported, and clears
+  any pending drop target on `DragLeft`.
+- **MCP pagination `next_offset` serialization** — Removed
+  `skip_serializing_if = "Option::is_none"` from
+  `martensite_mcp::Pagination::next_offset` so exhausted pages serialize
+  an explicit `"next_offset": null`, matching the generated JSON Schema's
+  required properties for strict MCP clients.
+- **4K120 hardware decode conformance diagnostics** — Clarified the
+  three strict-inequality (`<`) failure messages in
+  `martensite-media-test`'s `gate_4k120::report` (`is not less than`
+  instead of `exceeds` for frame-drop rate, combined loss, and CPU
+  utilization) so boundary failures accurately reflect the `< 0.1%` /
+  `< 1.0%` predicates (#1, thanks @YichiZhang0613).
+- **Morph viewer ambient idle cycling** — Advancing past the current
+  hero icon when the random idle pick lands on it prevents invisible
+  self-morphs and removes the process-seeded flake in the all-features
+  `idle_morphs_when_no_selection` test.
+- **Rust 1.101 `clippy` & `rustdoc` compliance** — Resolved new Rust
+  1.101 `clippy` lints (`field_reassign_with_default`,
+  `needless_range_loop`, `needless_bool`) and intra-doc link warnings
+  under `RUSTDOCFLAGS="-D warnings"` across workspace crates.
+
+**MSRV:** 1.89.0
 
 ## [0.22.0] - 2026-10-10
 

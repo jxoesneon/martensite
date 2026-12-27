@@ -38,7 +38,7 @@ Add `martensite-focus` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-martensite-focus = "0.22.0"
+martensite-focus = "0.23.0"
 ```
 
 Configuring spatial navigation:
