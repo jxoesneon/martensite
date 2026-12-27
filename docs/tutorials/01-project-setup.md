@@ -117,7 +117,7 @@ fn main() {
 This needs `winit` as a direct dependency matching the workspace pin:
 
 ```sh
-cargo add winit@0.31.0-beta.3
+cargo add winit@=0.31.0-beta.3
 ```
 
 The full GPU pipeline — `GpuContext`, `SurfaceWrapper`,

@@ -33,7 +33,7 @@ martensite-render = { path = "../../crates/martensite-render", version = "0.23.0
 martensite-wgpu = { path = "../../crates/martensite-wgpu", version = "0.23.0", features = ["vello"] }
 martensite-bevy = { path = "../../crates/martensite-bevy", version = "0.23.0" }
 martensite-godot = { path = "../../crates/martensite-godot", version = "0.23.0" }
-winit = { version = "0.31.0-beta.3", default-features = false, features = ["x11", "wayland"] }
+winit = { version = "=0.31.0-beta.3", default-features = false, features = ["x11", "wayland"] }
 # Backend features mirror the workspace's wgpu spec so the host's
 # `wgpu::Device` type unifies with the one `martensite-bevy` injects into
 # `RenderCreation::Manual` — the zero-copy path requires exactly one wgpu.

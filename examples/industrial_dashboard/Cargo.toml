@@ -90,7 +90,7 @@ martensite-render = { workspace = true }
 png = "=0.18.1"
 # winit/wgpu feature pins mirror examples/viewport_showcase — the vendored
 # accesskit_winit fork and the wgpu engine both build against these.
-winit = { version = "0.31.0-beta.3", default-features = false, features = ["x11", "wayland"] }
+winit = { version = "=0.31.0-beta.3", default-features = false, features = ["x11", "wayland"] }
 wgpu = { version = "30", default-features = false, features = ["wgsl", "vulkan", "metal", "dx12", "gles", "webgpu"] }
 accesskit = { workspace = true }
 parking_lot = { workspace = true }

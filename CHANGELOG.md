@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.23.0] - 2026-12-26
+## [0.23.0] - 2026-12-27
 
 ### Added — Runner Accessibility, DnD Ledger, Converged Drops & Pinch Routing
 
@@ -109,6 +109,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   hero icon when the random idle pick lands on it prevents invisible
   self-morphs and removes the process-seeded flake in the all-features
   `idle_morphs_when_no_selection` test.
+- **Exact winit pre-release pin** — The workspace, examples, and
+  user-facing setup guidance now require `winit = "=0.31.0-beta.3"`.
+  Cargo otherwise treats the bare pre-release requirement as a range and
+  lockfile-less downstream or semver-baseline builds can resolve the
+  incompatible `0.31.0-beta.5` API, breaking the vendored AccessKit
+  adapter and the winit-backed DnD/window code before compilation.
+- **Lockfile-pinned semver baselines** — The semver CI matrix now exports
+  the prior release tag and generates both rustdoc arms with each tree's
+  committed `Cargo.lock` before invoking `cargo-semver-checks`, instead of
+  letting its placeholder project re-resolve transitive dependencies. This
+  keeps API comparison aligned with the dependency versions actually tested
+  and published when a pre-release dependency itself introduces breaking
+  changes.
 - **Rust 1.101 `clippy` & `rustdoc` compliance** — Resolved new Rust
   1.101 `clippy` lints (`field_reassign_with_default`,
   `needless_range_loop`, `needless_bool`) and intra-doc link warnings
